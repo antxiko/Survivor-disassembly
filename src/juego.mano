@@ -1,0 +1,304 @@
+# Survivor, juego: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x849E pinta_todo_lo_que_se_mueve Con A=255, solo prepara la sala
+L 0x84E7 mueve_al_humano Sale a veces y cruza la sala corriendo
+L 0x8522 humano_corriendo Avanza y mira si ya ha salido
+L 0x856A mira_si_lo_pilla El monstruo, a su lado y en el suelo, lo devora
+L 0x85AB pinta_al_humano Alterna dos dibujos
+L 0x85C0 da_la_vuelta Ha llegado al borde
+L 0x85CC busca_a_los_vecinos Si en esta sala hay un humano o un enemigo de los que persiguen
+L 0x85F6 busca_en_la_lista Diez u ocho entradas de cuatro bytes, por la direccion de la sala
+L 0x8605 donde_anda HL, por donde va el que patrulla
+L 0x8669 pinta_al_que_patrulla El de la primera lista
+L 0x8690 mueve_el_vehiculo El de la segunda lista: va hacia el monstruo
+L 0x86DB pinta_el_vehiculo Tres dibujos de ruedas por turno, y el canion
+L 0x8710 dispara_el_vehiculo A veces, una bomba
+L 0x8751 mueve_la_bomba Cae, revienta y desaparece
+L 0x87B1 revienta Sigue la lista de dibujos hasta el 255
+L 0x8824 mete_los_objetos_de_la_sala A objetos de tres bytes, de HL a la lista
+L 0x884D marca_su_estorbo Un objeto ancho cierra el paso: lo apunta en la rejilla
+L 0x8894 pinta_los_objetos Los que tenga la lista
+L 0x88E2 busca_el_sitio_de_la_vaina Una por cada zona exterior
+L 0x8902 cuida_la_vaina Pinta el nido y, si el monstruo deja una vaina, la apunta
+L 0x893B hay_vaina_o_no Con vaina puesta, el dibujo cambia
+L 0x8962 cerca_del_nido Si puede dejarla
+L 0x89BC suena Efecto A; con 255, lo que toque de fondo
+L 0x89C5 prepara_el_efecto Calla el chip y escribe los registros de la tabla
+L 0x89FF sonido_de_fondo A veces, el del disparo o el de lo que cae
+L 0x8AC0 pantalla_de_inicio Borra y escribe los cinco letreros
+L 0x8B2A escribe_grande Letras de doble alto, con ordenes de color
+L 0x8B69 una_letra_grande Colores arriba, en medio y abajo
+L 0x8BD2 letra_siguiente Ocho puntos a la derecha
+L 0x8BE6 donde_van_sus_colores Una casilla por letra
+L 0x8C69 pide_ensenarlo Para que la interrupcion lo mande a la pantalla
+L 0x8C73 limpia_la_copia Puntos a cero y colores a A
+L 0x8C8C pinta_al_monstruo Con su vaina, su disparo y los demas
+L 0x8C9F mueve_el_disparo Carga mientras se mantiene el boton, y sale al soltar
+L 0x8CC3 sale_el_disparo Gasta ataque y elige de donde sale segun la postura
+L 0x8D3A avanza_el_disparo Su curva, y si choca
+L 0x8DBD empieza_a_reventar El disparo
+L 0x8DCE pinta_el_disparo Dos dibujos por turno
+L 0x8E0B se_acabo_el_disparo Libre
+L 0x8E1C sigue_reventando La lista de dibujos hasta el 255
+L 0x8E33 sombra_en_el_exterior En las zonas exteriores pinta tambien donde cae
+L 0x8FD4 panel_de_niveles Sale con RETURN
+L 0x8FDA abre_el_panel Vital, ataque y vainas
+L 0x901C una_vaina_del_panel Llena o vacia
+L 0x9031 una_linea_del_panel Siete
+L 0x9044 cierra_el_panel Y repinta
+L 0x9056 panel_abierto Vuelve a escribir los numeros
+L 0x907A escribe_los_niveles Los dos numeros
+L 0x9092 a_cifras De HL a cifras de DE
+L 0x90BD pon_una_cifra La siguiente
+L 0x91A3 mira_la_pausa Para todo hasta otra tecla
+L 0x91B2 repinta_y_espera Sin interrupciones hasta que se toque algo
+L 0x91C9 mira_return Si se acaba de pulsar
+L 0x91DE cabe_el_panel No se abre con el ascensor en marcha
+L 0x91F0 linea_del_panel B casillas con sus colores
+L 0x9218 casilla_del_panel Ocho lineas y su color
+L 0x924A choca_con_los_de_la_sala Los personajes
+L 0x9251 choca_con_el_monstruo Los que le hacen danio o se come
+L 0x9256 mira_un_choque Segun donde este el monstruo
+L 0x92B0 compara_con_la_rejilla Punto a punto, contra lo pintado en la copia
+L 0x92FB una_linea_del_choque Dos puntos laterales
+L 0x9357 ha_tocado_algo Resta fuerza y decide que le pasa
+L 0x937F que_le_pasa Cae, muere o se lo traga, segun la sala
+L 0x93EF deja_lo_que_pasa En la marca de sucesos
+L 0x93FA guarda_el_nivel_vital Nunca menos de cero
+L 0x956A mueve_las_estrellas Tres planos, cada uno a su velocidad
+L 0x958D estrella_cercana Ocho, de tres lineas
+L 0x9610 estrella_media Quince, de dos lineas
+L 0x968C estrella_lejana Dieciseis, de un punto
+L 0x96DD estrella_por_la_derecha Entra a una altura al azar
+L 0x9786 punto_de_la_pantalla HL, donde esta el punto B, C
+L 0x97AA manda_un_trozo BC bytes de la copia a la VRAM
+L 0x97BA manda_los_colores Los 768, traducidos del Spectrum al MSX
+L 0x97F4 prepara_la_interrupcion Tabla de 257 bytes a 0x84 y modo 2
+L 0x9801 interrupcion Cincuenta veces por segundo: pantalla, teclas, sonido
+L 0x982E trabajo_de_la_interrupcion Segun lo que se haya pedido ensenar
+L 0x9893 llena_la_tabla De 0x2800 a 0x2900
+L 0x98A3 pinta_si_se_ve Si esta en esta pantalla
+L 0x98B1 suena_guardando_IX El efecto A
+L 0x99E8 mueve_a_los_de_la_sala Con A=255, prepara sus fichas
+L 0x99F7 un_personaje Su guion, su sitio y su dibujo
+L 0x9A66 lee_el_guion Un paso, o una orden
+L 0x9A7A orden_del_guion Repetir, dar la vuelta o cambiar de sentido
+L 0x9ABE da_un_paso Con lo que diga el guion
+L 0x9AEE anima_y_pinta Tres dibujos por turno
+L 0x9B55 siguiente_personaje Trece bytes mas alla
+L 0x9B60 pintalo_quieto En las zonas exteriores
+L 0x9B81 cambia_a_lo_alto Un bit de su sentido
+L 0x9B85 cambia_a_lo_ancho Un bit de su sentido
+L 0x9B89 guion_del_reves Un bit de su sentido
+L 0x9B91 suena_al_girar El efecto 23
+L 0x9B9C suma_a_su_x Con la pantalla en que esta
+L 0x9BB6 mete_a_los_de_la_sala Cinco bytes de cada uno, y lo demas a cero
+L 0x9BD2 que_dibujo_lleva B, C, H, para pintarlo
+L 0x9C01 avanza_el_guion Hacia delante o hacia atras
+L 0xC350 pinta_una_figura El dibujo B en DE; el cuerpo del monstruo va en sprites
+L 0xC3E3 la_pinta_en_la_copia Las demas
+L 0xC400 manda_los_sprites El cuerpo del monstruo, y las 16 lineas de la pantalla que tocan
+L 0xC46B coloca_los_sprites Hasta ocho, en filas
+L 0xC5A8 monta_la_sala Fondo de piezas y colores
+L 0xC605 sala_exterior Piezas sueltas de una lista
+L 0xC61C pieza_exterior Sitio, color y dibujo
+L 0xC653 rejilla_de_la_exterior Un bit por casilla con color
+L 0xC66B banda_de_piezas Ocho de 32 puntos: techo, pared o suelo
+L 0xC6C8 fila_de_piezas B filas de ocho
+L 0xC738 lee_la_sala Las piezas, los objetos, los personajes y la clase
+L 0xC752 lee_las_marcas Puertas, trampillas y clase
+L 0xC7DD busca_la_sala HL, su descripcion: cada una dice lo que mide
+L 0xC7EF cierra_la_izquierda En la rejilla
+L 0xC7F6 cierra_la_derecha En la rejilla
+L 0xC808 cierra_los_dos_lados En la rejilla
+L 0xC819 lee_el_mando Teclado o palanca
+L 0xC95E mueve_al_monstruo Segun donde este y lo que haga
+L 0xC97C en_una_sala_normal Andar, saltar, agacharse
+L 0xC9C9 entra_en_el_ascensor Si esta delante de la puerta
+L 0xC9DA mira_las_trampillas Si esta debajo de una, cambia de sala
+L 0xCA24 empieza_a_saltar Con el sonido
+L 0xCA6F anda Hacia el lado que mira
+L 0xCA7A se_da_la_vuelta Un paso intermedio
+L 0xCAB7 mira_si_cae Si no hay suelo debajo
+L 0xCAE7 paso_siguiente De los cuatro de andar
+L 0xCAF2 deja_su_postura La B
+L 0xCAFB pintalo_y_guardalo Sitio y postura
+L 0xCB42 pinta_la_cabeza Se mueve por su cuenta
+L 0xCB70 en_el_aire Sigue la curva del salto o de la caida
+L 0xCBE5 en_el_aire_de_lado Mientras no choque
+L 0xCC41 devora Quince imagenes, y cada una da fuerza
+L 0xCC80 en_un_conducto Se arrastra
+L 0xCD3D en_el_exterior Con sombra
+L 0xCD43 borra_la_sombra La de la vuelta anterior
+L 0xCD77 pon_la_sombra Debajo del monstruo
+L 0xCDAF en_el_ascensor Sube o baja con el
+L 0xCEBB le_pasa_algo Tragado, arrastrado, partido en dos o muerto
+L 0xCED2 cae_en_dos_trozos Con el charco
+L 0xCF3A suma_de_lado HL puntos hacia donde mira
+L 0xCF52 se_lo_llevan El suceso 2
+L 0xCF75 salta_la_cabeza El suceso 3
+L 0xCFDB mueve_la_cabeza_suelta Bota dos veces y se queda
+L 0xD096 rodando El suceso 4
+L 0xD0B8 choca_ahi Guarda todo y mira la rejilla
+L 0xD0C8 mira_la_rejilla El ancho del cuerpo contra las casillas cerradas
+L 0xD17A coge_su_sitio De la memoria
+L 0xD187 pintalo_en_la_sala Corrigiendo lo que cambia al mirar al otro lado
+L 0xD18D suena_el_paso El efecto 13
+L 0xD228 repon_la_sala De la copia limpia a la de trabajo
+L 0xD234 las_dos_copias De donde, a donde y cuanto
+L 0xD24B guarda_la_sala_limpia Al reves
+L 0xD4A8 el_final Diez vainas: el letrero y el desfile
+L 0xD54B espera_el_haz Una interrupcion
+L 0xD55F escribe_el_final Cuatro lineas
+L 0xD583 linea_del_final Descifra sumando 40 a cada letra
+L 0xD606 pieza_o_puerta Las que cambian segun las trampillas
+L 0xD7B4 partida_nueva Menu, y todo a cero
+L 0xD800 entra_en_una_sala La monta, y coloca al monstruo
+L 0xD883 una_vuelta La vuelta entera de la partida
+L 0xD8D4 cambia_de_sala_por_trampilla A la que diga la sala
+L 0xD91B sale_por_un_lado O le ha pasado algo
+L 0xD943 pon_la_sala Y vuelve a entrar
+L 0xD999 sala_de_al_lado Izquierda o derecha
+L 0xD9CB ensenia_todo Y espera a que acabe
+L 0xD9D2 puede_salir_volando Con el suceso 2
+L 0xD9E1 prepara_la_copia Con la clase 2, que solo manda puntos
+L 0xDA26 dale_la_vuelta_al_dibujo Izquierda y derecha, en la memoria
+L 0xDA62 pon_el_dibujo_boca_abajo En la memoria
+L 0xDD00 mira_una_tecla Z si esta pulsada: bits 4 a 6, el bit; 0 a 3, la fila
+L 0xDD50 copia_a_la_vram BC bytes de HL a DE
+L 0xDD70 apunta_a_la_vram HL
+L 0xDD90 casilla_de_color HL, el color de ese punto
+L 0xDDB0 cambia_el_modo_de_pintar Escribe dos instrucciones dentro del bucle
+L 0xDDD0 tres_bytes_seguidos El de la izquierda, el de en medio y el de la derecha
+L 0xDDE0 byte_siguiente_1 Ocho mas alla
+L 0xDDF0 byte_siguiente_2 Ocho mas alla
+L 0xDE00 vuelve_y_baja_una_linea Siete atras
+L 0xDE08 dos_bytes_1 Ocho mas alla
+L 0xDE10 dos_bytes_2 Ocho mas alla
+L 0xDE18 dos_bytes_3 Ocho mas alla
+L 0xDE25 acaba_la_partida Todas las vainas: al final
+L 0xDE30 manda_los_colores_ya Tras una interrupcion
+L 0xDE3A color_de_una_casilla Uno solo
+L 0xDE50 come_o_suelta Suena y guarda
+L 0xDE60 mira_el_boton_de_bajar Se deja caer o entra en el conducto
+L 0xDE90 mueve_a_los_dos El vehiculo y el monstruo
+L 0xDE98 deja_pintar_el_vehiculo Cambia una instruccion
+L 0xDEA4 no_lo_pintes_todavia Cambia una instruccion
+L 0xDEC8 donde_empieza Uno de tres sitios, al azar
+L 0xE0E0 pinta_el_dibujo B, en DE, con el color C
+L 0xE162 mira_si_va_boca_abajo El otro bit
+L 0xE192 que_clase_de_dibujo Entero, con mascara o de piezas
+L 0xE1B3 salta_el_dibujo 128 bytes
+L 0xE1BB pinta_con_mascara Linea a linea
+L 0xE1CC una_linea_con_mascara La corre y la mezcla
+L 0xE222 un_byte_de_mascara Si cae dentro
+L 0xE235 un_byte_de_dibujo Si cae dentro
+L 0xE253 colorea_la_casilla Al cambiar de fila
+L 0xE26E pinta_una_pieza De ocho en ocho puntos, sin correr
+L 0xE2D8 colorea_la_fila De la pieza
+L 0xE2E7 casilla_del_color La de la figura
+L 0xE2EF que_color_y_modo Segun los bits de C
+L 0xE325 llena_de_color La fila de casillas
+L 0xE400 arranque Pila, RAM, interrupcion y la primera musica
+L 0xE430 byte_del_lado Ocho mas alla
+L 0xE440 a_que_sala_va Segun el numero de la que tiene
+C 0x86DB que dibujo de rueda toca; esta instruccion es un ret cuando no hay que pintarlo
+C 0x8863 la fila por cuatro: cuatro casillas de rejilla por byte
+C 0x8864 y ya es la fila por cuatro
+C 0x91F7 la linea del panel, de casillas a puntos
+C 0x91F8 van cuatro puntos por casilla
+C 0x91F9 y ocho
+C 0x91FC la columna, de casillas a puntos
+C 0x91FD van cuatro puntos por casilla
+C 0x91FE y ocho
+C 0x9307 suma o resta el ancho: mira_un_choque cambia esta instruccion segun hacia donde mire
+C 0xC623 la columna, de casillas a puntos
+C 0xC624 van cuatro puntos por casilla
+C 0xC625 y ocho
+C 0xC632 la fila, de casillas a puntos
+C 0xC633 van cuatro puntos por casilla
+C 0xC634 y ocho
+C 0xC639 el bit 5, que es el brillo, a su sitio
+C 0xC77C el bit 5, que es el brillo, a su sitio
+D 0x8569 0x856A suelto_8569 Un byte que nadie usa
+D 0x87D6 0x87DD reventon_de_la_bomba La lista de dibujos, hasta un 255
+D 0x87DD 0x87DE dibujo_del_vehiculo Uno de tres
+D 0x87DE 0x8822 patrullas Diez: la fila del mapa, la pantalla en que empieza y cuanto anda
+D 0x888E 0x8894 estorbos Que casillas cierra cada objeto ancho
+D 0x88DF 0x88E0 suelto_88DF Un byte que nadie usa
+D 0x895F 0x8962 suelto_895F 3 bytes que nadie usa
+D 0x898C 0x89AA sitios_de_los_nidos X e Y, uno por zona exterior
+D 0x89AA 0x89B9 animacion_del_nido Dibujos, hasta un 255
+D 0x89B9 0x89BC estado_del_nido Que dibujo toca y por donde va
+D 0x8A1A 0x8AC0 efectos Los del 1 al 12: registros del chip y su valor
+D 0x8B0F 0x8B2A resto_8B0F Sin uso visto
+D 0x8BF8 0x8C59 texto_del_menu Con ordenes de color
+D 0x8C59 0x8C69 colores_del_letrero Para la opcion elegida y para la otra
+D 0x8C71 0x8C73 suelto_8C71 2 bytes que nadie usa
+D 0x8C88 0x8C8C colores_que_tocan Arriba, en medio y abajo
+D 0x8E5D 0x8E6C reventon_del_disparo Dibujos, hasta un 255
+D 0x8E6C 0x8E94 de_donde_sale_el_disparo Segun la postura
+D 0x8E94 0x8FD4 casillas_del_panel Las letras y los numeros pequenios
+D 0x90C7 0x90D1 divisores 1000, 100 y 10
+D 0x90D1 0x9146 piezas_del_panel Dibujos
+D 0x9146 0x91A3 lineas_del_panel Siete, con sus colores
+D 0x91ED 0x91F0 relleno_91ED Relleno entre rutinas
+D 0x9249 0x924A relleno_9249 Relleno entre rutinas
+D 0x9401 0x956A contornos Que zona de cada postura choca
+D 0x96F0 0x9786 estrellas_y_alturas Las mascaras, donde esta cada una y la lista de alturas
+D 0x979A 0x97AA colores_del_msx Los del Spectrum, sin brillo y con el
+D 0x97FE 0x9801 suelto_97FE 3 bytes que nadie usa
+D 0x98A1 0x98A3 suelto_98A1 2 bytes que nadie usa
+D 0x98B9 0x98BC suelto_98B9 Tres ceros
+D 0x98BC 0x9984 figuras_1 Dibujos con mascara
+D 0x9984 0x99E8 rejilla_de_la_sala Un bit por casilla: por donde no se pasa
+D 0x9C0A 0x9C40 fichas_de_los_de_la_sala Trece bytes cada uno
+D 0x9C40 0xC350 figuras_2 El monstruo, los humanos y los enemigos, con mascara
+D 0xC3E7 0xC400 relleno_C3E7 Relleno entre rutinas
+D 0xC4C7 0xC4D8 sprites_a_la_derecha Que dibujo de la VRAM lleva cada postura
+D 0xC4D8 0xC4E9 sprites_a_la_izquierda Lo mismo, del reves
+D 0xC4E9 0xC4F8 cuerpos_en_sprites Dos: sitio, dibujo y tamanio
+D 0xC4F8 0xC5A8 relleno_C4F8 Sin uso visto
+D 0xC6F1 0xC738 relleno_C6F1 Sin uso visto
+D 0xC88B 0xC95E relleno_C88B Sin uso visto
+D 0xCC20 0xCC27 curva_del_salto Lo que sube cada imagen
+D 0xCC27 0xCC41 curva_de_la_caida Lo que baja
+D 0xD197 0xD1C2 relleno_D197 Sin uso visto
+D 0xD1C2 0xD227 curva_del_disparo Y detras, la pila
+D 0xD227 0xD228 fondo_de_la_pila Un byte
+D 0xD23E 0xD24B resto_D23E Sin uso visto
+D 0xD251 0xD25A relleno_D251 Sin uso visto
+D 0xD25A 0xD4A8 guiones_de_los_personajes Lo que anda cada uno; 255 separa
+D 0xD554 0xD55F desfile_del_final Diez monstruos
+D 0xD5A9 0xD606 texto_del_final Cuatro lineas; cada letra, menos 40
+D 0xD641 0xD642 suelto_D641 Un RET
+D 0xD642 0xD7B4 variables Todas las de la partida
+D 0xD9F6 0xD9F8 suelto_D9F6 Dos bytes
+D 0xD9F8 0xDA26 linea_a_medio_pintar Mascara y dibujo mientras se corren
+D 0xDA56 0xDA62 relleno_DA56 Relleno entre rutinas
+D 0xDAA6 0xDAA8 suelto_DAA6 Dos ceros
+D 0xDAA8 0xDD00 tabla_de_dibujos Donde esta cada uno, lo ancho y lo alto; dos bits dicen como esta en la memoria
+D 0xDD23 0xDD50 resto_DD23 Sin uso visto
+D 0xDD5E 0xDD70 resto_DD5E Sin uso visto
+D 0xDD7E 0xDD90 resto_DD7E Sin uso visto
+D 0xDDA9 0xDDB0 relleno_DDA9 Relleno entre rutinas
+D 0xDDC5 0xDDD0 relleno_DDC5 Relleno entre rutinas
+D 0xDDDD 0xDDE0 relleno_DDDD Relleno entre rutinas
+D 0xDDE9 0xDDF0 relleno_DDE9 Relleno entre rutinas
+D 0xDDF7 0xDE00 relleno_DDF7 Relleno entre rutinas
+D 0xDE06 0xDE08 relleno_DE06 Relleno entre rutinas
+D 0xDE0F 0xDE10 relleno_DE0F Relleno entre rutinas
+D 0xDE17 0xDE18 relleno_DE17 Relleno entre rutinas
+D 0xDE21 0xDE25 relleno_DE21 Relleno entre rutinas
+D 0xDE2C 0xDE30 relleno_DE2C Relleno entre rutinas
+D 0xDE38 0xDE3A relleno_DE38 Relleno entre rutinas
+D 0xDE4D 0xDE50 relleno_DE4D Relleno entre rutinas
+D 0xDE5C 0xDE60 relleno_DE5C Relleno entre rutinas
+D 0xDE8F 0xDE90 relleno_DE8F Relleno entre rutinas
+D 0xDE96 0xDE98 relleno_DE96 Relleno entre rutinas
+D 0xDEC3 0xDEC8 relleno_DEC3 Relleno entre rutinas
+D 0xDEDA 0xDF00 relleno_DEDA Sin uso visto
+D 0xDF00 0xE0E0 letras Ocho bytes cada una, de la 32 en adelante
+D 0xE336 0xE400 relleno_E336 Sin uso visto
+D 0xE42D 0xE430 relleno_E42D Relleno entre rutinas
+D 0xE438 0xE440 suelto_E438 8 bytes que nadie usa
+D 0xE44C 0xE450 relleno_E44C Relleno entre rutinas

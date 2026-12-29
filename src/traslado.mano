@@ -1,0 +1,6 @@
+# Survivor, traslado: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x9000 reparte_los_trozos Busca la RAM de la pagina 0 y baja cada trozo a su sitio
+L 0x9023 busca_ram Prueba las cuatro ranuras en una pagina
+L 0x9039 ranura_siguiente Y si no hay, error de memoria
+L 0x9045 copia_los_trozos Musica, pantalla y lo demas
+L 0x9069 repon_las_ranuras Las que habia

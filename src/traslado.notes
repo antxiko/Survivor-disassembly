@@ -1,0 +1,31 @@
+# Generado por tools/anota.py a partir de src/traslado.mano. No se edita.
+L 0x9000 reparte_los_trozos Busca la RAM de la pagina 0 y baja cada trozo a su sitio
+L 0x9023 busca_ram Prueba las cuatro ranuras en una pagina
+L 0x9039 ranura_siguiente Y si no hay, error de memoria
+L 0x9045 copia_los_trozos Musica, pantalla y lo demas
+L 0x9069 repon_las_ranuras Las que habia
+C 0x9003 sin interrupciones mientras: las ranuras de las cuatro paginas
+C 0x9009 las ranuras de las cuatro paginas
+C 0x900f prueba las cuatro ranuras en una pagina
+C 0x9017 prueba las cuatro ranuras en una pagina
+C 0x901e las ranuras de las cuatro paginas
+C 0x9020 musica, pantalla y lo demas
+C 0x9024 4 vueltas
+C 0x9026 las ranuras de las cuatro paginas
+C 0x9028 guarda A en el otro juego
+C 0x902b lo guarda donde apunta HL: las ranuras de las cuatro paginas
+C 0x902d no: Y si no hay, error de memoria
+C 0x9031 lo guarda donde apunta HL
+C 0x9033 no: Y si no hay, error de memoria
+C 0x9035 recupera el A guardado
+C 0x9038 fin de busca_ram
+C 0x9039 guarda A en el otro juego: las que habia
+C 0x903b repite desde 0x9026, 4 vueltas: las ranuras de las cuatro paginas
+C 0x903d las que habia
+C 0x904e copia BC bytes de HL a DE
+C 0x9059 copia BC bytes de HL a DE
+C 0x9064 copia BC bytes de HL a DE
+C 0x906c las ranuras de las cuatro paginas
+C 0x906e vuelven las interrupciones, y con ellas la musica
+C 0x906f fin de repon_las_ranuras
+L 0x9026 busca_ram_1

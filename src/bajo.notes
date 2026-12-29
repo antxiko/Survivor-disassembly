@@ -1,0 +1,201 @@
+# Generado por tools/anota.py a partir de src/bajo.mano. No se edita.
+L 0x71AC donde_esta_el_monstruo DE, corregido
+L 0x71B8 corrige_al_mirar_al_otro_lado Los puntos que se desplaza cada postura
+L 0x7209 el_menor HL, sin pasar de DE
+L 0x7210 come Suma DE al nivel vital y HL al ataque
+L 0x722E pinta_corregido Las piezas del vehiculo
+L 0x7256 sale_por_la_derecha De la sala
+L 0x7276 sala_de_la_derecha Entra por la izquierda
+L 0x7283 frena_en_el_borde Del exterior
+L 0x7295 mira_si_ha_acabado Las diez vainas
+L 0x72A1 espera_tras_un_suceso Antes de empezar otra vez
+L 0x72B0 pinta_la_curva Puntos sueltos en las dos salas grandes
+L 0x72D5 vacia_lo_que_se_mueve Disparo, sombras y lo que cae
+L 0x72E9 paseo_del_principio El monstruo sale del exterior de la nave y entra
+D 0x4000 0x5800 puntos_de_la_pantalla_de_carga Los tres tercios seguidos
+D 0x5800 0x5B00 colores_de_la_pantalla_de_carga 768, al estilo del Spectrum
+D 0x5B00 0x6784 piezas_de_las_salas Cuarenta y tantas de 32 por 32 puntos, con sus colores detras
+D 0x6784 0x71AC bandas Diez bytes cada una: colores, repeticion y ocho piezas
+D 0x71E5 0x71FF desplazamientos Lo que se corre cada postura al mirar al otro lado
+D 0x71FF 0x7209 desplazamientos_2 Los de las piezas del vehiculo
+D 0x7255 0x7256 suelto_7255 Un RET
+D 0x72D4 0x72D5 si_ya_ha_sonado El aviso de poca fuerza
+D 0x7336 0x7360 patrullas_del_vehiculo Ocho: la sala y lo que anda
+D 0x7360 0x7468 mapa Ocho salas por planta y 32 plantas; desde 0x96 no es sala, dice que hay al lado
+D 0x7468 0x7B10 salas Una tras otra; lo primero que dice cada una es cuanto mide
+C 0x71ac en que pantalla de la sala esta
+C 0x71af en que pantalla de la sala esta, a H
+C 0x71b0 hacia donde mira y si esta en el aire
+C 0x71b3 la X del monstruo
+C 0x71b8 bit 7 de A?
+C 0x71ba sale de corrige_al_mirar_al_otro_lado si es cero
+C 0x71bb guarda A y banderas: hace falta para otra cosa
+C 0x71bc guarda BC: hace falta para otra cosa
+C 0x71be 0x1A?
+C 0x71c0 no: adelante, a 0x71E2
+C 0x71c2 guarda HL: hace falta para otra cosa (lo que se corre cada postura al mirar)
+C 0x71c4 B a cero: solo cuenta C
+C 0x71c7 lo que se corre cada postura al mirar al otro lado
+C 0x71ca lo que se corre cada postura al mirar + BC
+C 0x71cc lee lo que se corre cada postura al mirar al otro lado
+C 0x71cd lo que se corre cada postura al mirar al otro lado, a L
+C 0x71d0 bit 7 de lo que se corre cada postura al mirar al otro lado?
+C 0x71d2 no: adelante, a 0x71DA
+C 0x71d4 lo que se corre cada postura al mirar al otro lado: solo los bits de 0x7F
+C 0x71d7 lo que se corre cada postura al mirar al otro lado, a L
+C 0x71d9 HL al byte siguiente, para la proxima
+C 0x71dc HL + DE
+C 0x71e0 HL otra vez, como en 0x71C2
+C 0x71e2 BC otra vez, como en 0x71BC
+C 0x71e3 A y banderas otra vez, como en 0x71BB
+C 0x71e4 fin de corrige_al_mirar_al_otro_lado
+C 0x7209 guarda HL: hace falta para otra cosa
+C 0x720a HL - DE
+C 0x720c HL otra vez, como en 0x7209
+C 0x720d sale de el_menor si hay acarreo
+C 0x720e HL pasa a DE, y al reves
+C 0x720f fin de el_menor
+C 0x7210 guarda DE mientras llama a el_menor
+C 0x7211 HL pasa a DE, y al reves
+C 0x7212 el nivel vital
+C 0x7215 el nivel vital + DE
+C 0x7219 HL, sin pasar de DE
+C 0x721c guarda el nivel vital
+C 0x721f DE otra vez: el nivel de ataque
+C 0x7220 el nivel de ataque
+C 0x7223 el nivel de ataque + DE
+C 0x7227 HL, sin pasar de DE
+C 0x722a guarda el nivel de ataque
+C 0x722d fin de come
+C 0x722e guarda DE: hace falta para otra cosa
+C 0x722f guarda HL: hace falta para otra cosa
+C 0x7230 guarda BC: hace falta para otra cosa
+C 0x7231 guarda HL: hace falta para otra cosa
+C 0x7232 guarda A y banderas: hace falta para otra cosa
+C 0x7234 A - 0x57
+C 0x723c HL + los de las piezas del vehiculo
+C 0x723d lee el byte que toca
+C 0x723e los de las piezas del vehiculo, a C
+C 0x7241 A y banderas otra vez, como en 0x7232
+C 0x7242 HL otra vez, como en 0x7231
+C 0x7244 HL - BC
+C 0x7246 guarda HL: hace falta para otra cosa
+C 0x7247 640: para restarlo
+C 0x724a HL - 640: para restarlo
+C 0x724c HL otra vez: el dibujo B en DE
+C 0x724e BC otra vez: el dibujo B en DE
+C 0x724f el dibujo B en DE
+C 0x7252 HL otra vez, como en 0x722F
+C 0x7253 DE otra vez, como en 0x722E
+C 0x7254 fin de pinta_corregido
+C 0x7256 no: adelante, a 0x7265: con el suceso 2
+C 0x7258 0xFC?
+C 0x725a no: adelante, a 0x7265: con el suceso 2
+C 0x725c 0xF4?
+C 0x725e si: las diez vainas
+C 0x7261 1 vueltas
+C 0x7263 del exterior
+C 0x7265 con el suceso 2
+C 0x7268 no: entra por la izquierda
+C 0x726a 0x6E?
+C 0x726c si: menu, y todo a cero
+C 0x726f 0x6C?
+C 0x7271 si: entra por la izquierda
+C 0x7276 HL al byte siguiente, para la proxima
+C 0x7277 255 vueltas
+C 0x7279 A a cero, para la X del monstruo
+C 0x727a guarda la X del monstruo
+C 0x727d la Y del monstruo
+C 0x7283 el mando
+C 0x7286 que clase de sala es
+C 0x7289 que clase de sala es: 2?
+C 0x728b si: las diez vainas
+C 0x728d lee el mando
+C 0x728e el mando: solo los bits de 0x18
+C 0x7290 el mando, junto con 1 vueltas
+C 0x7291 lo guarda en el mando
+C 0x7292 HL, al byte de antes del mando
+C 0x7293 1, en el mando
+C 0x7295 las vainas puestas
+C 0x7298 bit 3 de las vainas puestas?
+C 0x729a no: antes de empezar otra vez
+C 0x729c bit 1 de las vainas puestas?
+C 0x729e si: todas las vainas
+C 0x72a1 la espera tras un suceso
+C 0x72a4 lee la espera tras un suceso
+C 0x72a5 la espera tras un suceso: 1?
+C 0x72a7 si: menu, y todo a cero
+C 0x72aa si: adelante, a 0x72AD: 80 vueltas
+C 0x72ac la espera tras un suceso - 1
+C 0x72b3 80 vueltas
+C 0x72b5 guarda BC: el bucle lo gasta
+C 0x72b7 HL al byte siguiente, que es el que toca
+C 0x72b8 lee el byte que toca
+C 0x72b9 HL al byte siguiente, para la proxima
+C 0x72ba 0xC0?
+C 0x72bc no: atras, a 0x72B7
+C 0x72bf guarda HL: el bucle lo gasta
+C 0x72c0 HL, donde esta el punto B, C
+C 0x72c3 A: solo los bits de 7
+C 0x72c6 0x80, para guardarloa donde apunta HL
+C 0x72c8 si: adelante, a 0x72CD
+C 0x72ca 0x80, para guardarloa donde apunta HL: gira a la derecha
+C 0x72cb repite desde 0x72CA, B vueltas
+C 0x72cd 0x80, junto con .
+C 0x72ce lo guarda donde apunta HL
+C 0x72cf HL otra vez, como en 0x72BF
+C 0x72d0 BC otra vez, como en 0x72B5
+C 0x72d1 repite desde 0x72B5, 80 vueltas
+C 0x72d3 fin de pinta_la_curva
+C 0x72d5 A a cero, para si habia sombra
+C 0x72d6 guarda si habia sombra
+C 0x72d9 guarda que sonidos de fondo hay
+C 0x72dc guarda si hay disparo
+C 0x72df guarda la Y del disparo
+C 0x72e2 guarda si cae algo
+C 0x72e5 guarda la nave de carga
+C 0x72e8 fin de vacia_lo_que_se_mueve
+C 0x72ec guarda en que sala del mapa esta
+C 0x72ef si el juego lleva el mando
+C 0x72f2 1, en si el juego lleva el mando
+C 0x72f4 HL al byte siguiente de si el juego lleva el mando
+C 0x72f5 1, en si el juego lleva el mando
+C 0x72f7 HL al byte siguiente de si el juego lleva el mando
+C 0x72f8 0x0A, en si el juego lleva el mando
+C 0x72fa HL al byte siguiente de si el juego lleva el mando
+C 0x72fb 0, en si el juego lleva el mando
+C 0x72fd HL al byte siguiente de si el juego lleva el mando
+C 0x72fe 0x46, en si el juego lleva el mando
+C 0x7300 0x11, para lo que avanza al saltar
+C 0x7302 guarda lo que avanza al saltar
+C 0x7305 en que sala del mapa esta
+C 0x7308 HL al byte siguiente de en que sala del mapa esta
+C 0x7309 guarda en que sala del mapa esta
+C 0x730c lee en que sala del mapa esta
+C 0x730d en que sala del mapa esta: 0x6E?
+C 0x730f sale de paseo_del_principio si es igual
+C 0x7310 en que pantalla de la sala esta
+C 0x7313 1, en en que pantalla de la sala esta
+C 0x7315 las piezas, los objetos, los personajes y la clase
+C 0x7318 puntos sueltos en las dos salas grandes
+C 0x731b con la clase 2, que solo manda puntos
+C 0x731e lo guarda donde apunta HL: con la clase 2, que solo manda puntos
+C 0x7322 guarda la curva del salto
+C 0x7325 segun donde este y lo que haga
+C 0x7328 Y espera a que acabe
+C 0x732b de la copia limpia a la de trabajo
+C 0x732e en que pantalla de la sala esta
+C 0x7331 en que pantalla de la sala esta - 1
+C 0x7332 no: atras, a 0x7305: en que sala del mapa esta
+C 0x7334 atras, a 0x731F: la curva del salto
+L 0x71da corrige_al_mirar_al_otro_lado_1
+L 0x71e2 corrige_al_mirar_al_otro_lado_2
+L 0x7265 sale_por_la_derecha_1
+L 0x727a sala_de_la_derecha_1
+L 0x72ad espera_tras_un_suceso_1
+L 0x72b5 pinta_la_curva_1
+L 0x72b7 pinta_la_curva_2
+L 0x72ca pinta_la_curva_3
+L 0x72cd pinta_la_curva_4
+L 0x7305 paseo_del_principio_1
+L 0x731f paseo_del_principio_2

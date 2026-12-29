@@ -1,0 +1,19 @@
+# Survivor, cargador: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0xF000 lee_un_bloque Los parametros, detras de la llamada; la LD-BYTES del Spectrum
+L 0xF048 busca_el_tono Espera un cambio en la senial
+L 0xF06B espera_la_sincronia El pulso corto
+L 0xF085 un_byte_leido El primero es la marca
+L 0xF09F un_bit Largo o corto; el color del borde sigue a la cinta
+L 0xF0C2 mide_dos_cambios Un bit entero
+L 0xF0C6 mide_un_cambio Cuenta hasta que cambia la senial
+L 0xF0F0 letrero_de_carga Pantalla de texto con letras grandes, y a leer
+L 0xF11C pide_un_bloque Los parametros van detras
+L 0xF124 tras_el_primer_bloque Lo ejecuta en 0x9000
+L 0xF12D pide_el_segundo Con 0xE400 en la pila
+L 0xF137 motor_fuera Y vuelve por la pila
+L 0xF15E tras_el_segundo_bloque Entra en el juego
+D 0xEC00 0xF000 letras_del_letrero 128 dibujos de ocho lineas; en la memoria del juego los pisa el programa
+D 0xF0EB 0xF0F0 tiempos Los cuatro de leer la cinta, y un cero
+D 0xF120 0xF124 primer_bloque Donde va y cuanto mide
+D 0xF154 0xF15E segundo_bloque Seis bytes sin uso, y donde va y cuanto mide
+D 0xF164 0xF171 resto_F164 Lo que habia en la memoria al grabar la cinta

@@ -1,0 +1,8 @@
+# Survivor, medio: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x8484 salto_de_la_interrupcion A 0x9801
+C 0x8484 la tabla del modo 2 solo puede apuntar a 0x8484: de aqui salta a la de verdad
+D 0x7B0C 0x7D00 figuras_3 Dibujos sueltos
+D 0x7D00 0x7DD9 curva_de_puntos Los que se pintan en las dos salas grandes, y dibujos
+D 0x7DD9 0x8214 figuras_4 Dibujos sueltos y piezas
+D 0x8214 0x8484 zonas_exteriores Quince listas de piezas: sitio, color y dibujo
+D 0x8487 0x849E efectos_sueltos Registros del chip: parecidos a los de la tabla, sin uso visto

@@ -1,0 +1,94 @@
+# Generado por tools/anota.py a partir de src/musica.mano. No se edita.
+L 0x3900 toca_la_musica Tres voces, hasta que se pulse una tecla
+L 0x3918 un_registro Del chip, de la lista del principio
+L 0x3923 un_paso Las tres voces
+L 0x392C mira_las_teclas Nueve filas, mientras espera
+L 0x395C nota_de_la_primera_voz 255 es la misma, 254 vuelve al principio
+L 0x3986 segunda_voz Lo mismo
+L 0x39A7 nota_de_la_segunda_voz De la tabla
+L 0x39D1 tercera_voz Lo mismo
+L 0x39F2 nota_de_la_tercera_voz De la tabla
+L 0x3A1C guarda_y_sigue Otro paso
+L 0x3A23 se_ha_pulsado_una_tecla Calla las tres
+L 0x3A31 al_chip El registro A, con el valor C
+D 0x3A37 0x3F00 partituras_y_notas La mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3900 sin interrupciones: va a usar la pila o el VDP
+C 0x3917 HL al byte siguiente, que es el que toca
+C 0x3918 guarda BC mientras llama a al_chip
+C 0x3919 lee el byte que toca
+C 0x391a HL al byte siguiente, que es el que toca
+C 0x391c HL al byte siguiente, para la proxima
+C 0x391d el registro A, con el valor C
+C 0x3920 BC otra vez: 9 vueltas
+C 0x3921 repite desde 0x3918, B vueltas
+C 0x3927 guarda BC: el bucle lo gasta
+C 0x3928 9 vueltas
+C 0x3931 es 0xFF?
+C 0x3933 no: calla las tres
+C 0x3937 repite desde 0x392C, 9 vueltas
+C 0x3939 BC otra vez, como en 0x3927
+C 0x393a BC, una vuelta menos
+C 0x393b queda algo en BC?
+C 0x393c cero si los dos bytes de BC lo son
+C 0x393d no: atras, a 0x3927: 9 vueltas
+C 0x3942 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3947 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x394d el registro A, con el valor C
+C 0x3950 lee el byte que toca
+C 0x3953 no: 255 es la misma, 254 vuelve al principio
+C 0x395b lee el byte que toca
+C 0x395c es 0xFF?
+C 0x395e si: lo mismo
+C 0x3965 guarda HL mientras llama a al_chip
+C 0x396d el registro A, con el valor C
+C 0x3972 HL al byte siguiente, que es el que toca
+C 0x3974 el registro A, con el valor C
+C 0x3977 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x397c la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3982 el registro A, con el valor C
+C 0x3985 HL otra vez: la mezcla
+C 0x3986 HL al byte siguiente, para la proxima
+C 0x398d la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3992 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3998 el registro A, con el valor C
+C 0x399b lee el byte que toca
+C 0x399e no: de la tabla
+C 0x39a6 lee el byte que toca
+C 0x39a7 es 0xFF?
+C 0x39a9 si: lo mismo
+C 0x39b0 guarda HL mientras llama a al_chip
+C 0x39b8 el registro A, con el valor C
+C 0x39bd HL al byte siguiente, que es el que toca
+C 0x39bf el registro A, con el valor C
+C 0x39c2 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x39c7 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x39cd el registro A, con el valor C
+C 0x39d0 HL otra vez: la mezcla
+C 0x39d1 HL al byte siguiente, para la proxima
+C 0x39d8 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x39dd la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x39e3 el registro A, con el valor C
+C 0x39e6 lee el byte que toca
+C 0x39e9 no: de la tabla
+C 0x39f1 lee el byte que toca
+C 0x39f2 es 0xFF?
+C 0x39f4 si: otro paso
+C 0x39fb guarda HL mientras llama a al_chip
+C 0x3a03 el registro A, con el valor C
+C 0x3a08 HL al byte siguiente, que es el que toca
+C 0x3a0a el registro A, con el valor C
+C 0x3a0d la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3a12 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3a18 el registro A, con el valor C
+C 0x3a1b HL otra vez, como en 0x39FB
+C 0x3a1c HL al byte siguiente, para la proxima
+C 0x3a20 las tres voces
+C 0x3a23 saca BC, que se guardo antes de llegar aqui
+C 0x3a26 la mezcla, donde va cada voz, los registros del principio, las notas y las tres voces
+C 0x3a2c el registro A, con el valor C
+C 0x3a2f vuelven las interrupciones, y con ellas la musica
+C 0x3a30 fin de se_ha_pulsado_una_tecla
+C 0x3a31 elige el registro del PSG
+C 0x3a34 su valor
+C 0x3a36 fin de al_chip
+L 0x3927 un_paso_1

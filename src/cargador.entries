@@ -1,0 +1,5 @@
+0xF0F0  # entrada del BLOAD
+0xF124  # sigue detras de los parametros
+0xF12D  # el cargador la mete en la pila
+0xF137  # idem: motor fuera
+0xF15E  # sigue detras de los parametros

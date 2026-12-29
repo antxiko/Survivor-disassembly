@@ -1,0 +1,29 @@
+# Generado por tools/anota.py a partir de src/corazon.mano. No se edita.
+L 0x3F00 ensenia_la_pantalla_de_carga Colores traducidos y puntos
+D 0x3F4D 0x3F90 suelto_3F4D Lo que habia en la memoria al grabar la cinta
+C 0x3f04 al VDP
+C 0x3f0b al VDP
+C 0x3f0d tiempo muerto: el VDP no va mas deprisa
+C 0x3f0e tiempo muerto: el VDP no va mas deprisa
+C 0x3f16 guarda BC: hace falta para otra cosa (a la VRAM)
+C 0x3f1e a la VRAM
+C 0x3f23 no: atras, a 0x3F1D: a la VRAM
+C 0x3f25 IX al byte siguiente
+C 0x3f27 BC otra vez, como en 0x3F16
+C 0x3f28 BC, una vuelta menos
+C 0x3f29 queda algo en BC?
+C 0x3f2a cero si los dos bytes de BC lo son
+C 0x3f2b no: atras, a 0x3F16: a la VRAM
+C 0x3f36 HL pasa a DE, y al reves
+C 0x3f38 al VDP
+C 0x3f3f al VDP
+C 0x3f41 tiempo muerto: el VDP no va mas deprisa
+C 0x3f42 tiempo muerto: el VDP no va mas deprisa
+C 0x3f43 lee el byte que toca: a la VRAM
+C 0x3f44 a la VRAM
+C 0x3f46 DE al byte siguiente, para la proxima
+C 0x3f4a no: atras, a 0x3F43: a la VRAM
+C 0x3f4c fin de ensenia_la_pantalla_de_carga
+L 0x3f16 ensenia_la_pantalla_de_carga_1
+L 0x3f1d ensenia_la_pantalla_de_carga_2
+L 0x3f43 ensenia_la_pantalla_de_carga_3

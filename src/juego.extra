@@ -1,0 +1,18 @@
+C 0x86DB que dibujo de rueda toca; esta instruccion es un ret cuando no hay que pintarlo
+C 0x8863 la fila por cuatro: cuatro casillas de rejilla por byte
+C 0x8864 y ya es la fila por cuatro
+C 0x91F7 la linea del panel, de casillas a puntos
+C 0x91F8 van cuatro puntos por casilla
+C 0x91F9 y ocho
+C 0x91FC la columna, de casillas a puntos
+C 0x91FD van cuatro puntos por casilla
+C 0x91FE y ocho
+C 0x9307 suma o resta el ancho: mira_un_choque cambia esta instruccion segun hacia donde mire
+C 0xC623 la columna, de casillas a puntos
+C 0xC624 van cuatro puntos por casilla
+C 0xC625 y ocho
+C 0xC632 la fila, de casillas a puntos
+C 0xC633 van cuatro puntos por casilla
+C 0xC634 y ocho
+C 0xC639 el bit 5, que es el brillo, a su sitio
+C 0xC77C el bit 5, que es el brillo, a su sitio

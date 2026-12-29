@@ -1,0 +1,25 @@
+# Survivor, bajo: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x71AC donde_esta_el_monstruo DE, corregido
+L 0x71B8 corrige_al_mirar_al_otro_lado Los puntos que se desplaza cada postura
+L 0x7209 el_menor HL, sin pasar de DE
+L 0x7210 come Suma DE al nivel vital y HL al ataque
+L 0x722E pinta_corregido Las piezas del vehiculo
+L 0x7256 sale_por_la_derecha De la sala
+L 0x7276 sala_de_la_derecha Entra por la izquierda
+L 0x7283 frena_en_el_borde Del exterior
+L 0x7295 mira_si_ha_acabado Las diez vainas
+L 0x72A1 espera_tras_un_suceso Antes de empezar otra vez
+L 0x72B0 pinta_la_curva Puntos sueltos en las dos salas grandes
+L 0x72D5 vacia_lo_que_se_mueve Disparo, sombras y lo que cae
+L 0x72E9 paseo_del_principio El monstruo sale del exterior de la nave y entra
+D 0x4000 0x5800 puntos_de_la_pantalla_de_carga Los tres tercios seguidos
+D 0x5800 0x5B00 colores_de_la_pantalla_de_carga 768, al estilo del Spectrum
+D 0x5B00 0x6784 piezas_de_las_salas Cuarenta y tantas de 32 por 32 puntos, con sus colores detras
+D 0x6784 0x71AC bandas Diez bytes cada una: colores, repeticion y ocho piezas
+D 0x71E5 0x71FF desplazamientos Lo que se corre cada postura al mirar al otro lado
+D 0x71FF 0x7209 desplazamientos_2 Los de las piezas del vehiculo
+D 0x7255 0x7256 suelto_7255 Un RET
+D 0x72D4 0x72D5 si_ya_ha_sonado El aviso de poca fuerza
+D 0x7336 0x7360 patrullas_del_vehiculo Ocho: la sala y lo que anda
+D 0x7360 0x7468 mapa Ocho salas por planta y 32 plantas; desde 0x96 no es sala, dice que hay al lado
+D 0x7468 0x7B10 salas Una tras otra; lo primero que dice cada una es cuanto mide

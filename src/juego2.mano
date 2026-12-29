@@ -1,0 +1,8 @@
+# Survivor, juego2: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0xEED0 prepara_los_sprites Los dibuja en la copia y los manda a la VRAM
+L 0xEF12 un_dibujo_a_sprites De puntos por filas a sprites de 16 por 16
+L 0xEF90 menu Teclado o palanca, y ESPACIO para jugar
+L 0xEFC1 cambia_el_mando De uno a otro
+D 0xEDE2 0xEED0 efectos_2 Los del 13 en adelante, como los de 0x8A1A
+D 0xEF83 0xEF90 resto_EF83 Lo que habia en la memoria al grabar la cinta
+D 0xEFCD 0xEFD0 resto_EFCD Lo mismo

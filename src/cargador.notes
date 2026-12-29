@@ -1,0 +1,133 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0xF000 lee_un_bloque Los parametros, detras de la llamada; la LD-BYTES del Spectrum
+L 0xF048 busca_el_tono Espera un cambio en la senial
+L 0xF06B espera_la_sincronia El pulso corto
+L 0xF085 un_byte_leido El primero es la marca
+L 0xF09F un_bit Largo o corto; el color del borde sigue a la cinta
+L 0xF0C2 mide_dos_cambios Un bit entero
+L 0xF0C6 mide_un_cambio Cuenta hasta que cambia la senial
+L 0xF0F0 letrero_de_carga Pantalla de texto con letras grandes, y a leer
+L 0xF11C pide_un_bloque Los parametros van detras
+L 0xF124 tras_el_primer_bloque Lo ejecuta en 0x9000
+L 0xF12D pide_el_segundo Con 0xE400 en la pila
+L 0xF137 motor_fuera Y vuelve por la pila
+L 0xF15E tras_el_segundo_bloque Entra en el juego
+D 0xEC00 0xF000 letras_del_letrero 128 dibujos de ocho lineas; en la memoria del juego los pisa el programa
+D 0xF0EB 0xF0F0 tiempos Los cuatro de leer la cinta, y un cero
+D 0xF120 0xF124 primer_bloque Donde va y cuanto mide
+D 0xF154 0xF15E segundo_bloque Seis bytes sin uso, y donde va y cuanto mide
+D 0xF164 0xF171 resto_F164 Lo que habia en la memoria al grabar la cinta
+C 0xf000 saca HL, que se guardo antes de llegar aqui
+C 0xf001 E, byte bajo de la direccion leida
+C 0xf002 HL al byte siguiente, que es el que toca
+C 0xf003 D, byte alto de la direccion leida
+C 0xf004 HL al byte siguiente, que es el que toca
+C 0xf005 DE pasa a IX
+C 0xf006 y ya esta en IX
+C 0xf008 E, byte bajo de la direccion leida
+C 0xf009 HL al byte siguiente, que es el que toca
+C 0xf00a D, byte alto: la rutina: Y vuelve por la pila
+C 0xf00b HL al byte siguiente, para la proxima
+C 0xf00c guarda HL: se saca mas adelante, en otra parte
+C 0xf00d la rutina: Y vuelve por la pila
+C 0xf010 guarda HL: se saca mas adelante, en otra parte
+C 0xf017 elige el registro del PSG
+C 0xf01b lo escribe dentro de la instruccion de 0xF0DC
+C 0xf01e los cuatro de leer la cinta, y un cero
+C 0xf021 lee los cuatro de leer la cinta, y un cero
+C 0xf024 lo escribe dentro de la instruccion de 0xF081
+C 0xf027 HL al byte siguiente de los cuatro de leer la cinta, y un cero
+C 0xf028 lee los cuatro de leer la cinta, y un cero
+C 0xf02b lo escribe dentro de la instruccion de 0xF09B
+C 0xf02e HL al byte siguiente de los cuatro de leer la cinta, y un cero
+C 0xf02f lee los cuatro de leer la cinta, y un cero
+C 0xf032 lo escribe dentro de la instruccion de 0xF0A3
+C 0xf035 HL al byte siguiente de los cuatro de leer la cinta, y un cero
+C 0xf036 lee los cuatro de leer la cinta, y un cero
+C 0xf039 lo escribe dentro de la instruccion de 0xF0B2
+C 0xf03c acarreo: lee_un_bloque dice que no
+C 0xf040 guarda A en el otro juego
+C 0xf042 sin interrupciones mientras: cuenta hasta que cambia la senial
+C 0xf047 sale de lee_un_bloque si no es igual
+C 0xf048 cuenta hasta que cambia la senial
+C 0xf04b no: atras, a 0xF047: cuenta hasta que cambia la senial
+C 0xf050 repite desde 0xF050, B vueltas
+C 0xf053 queda algo en HL?
+C 0xf054 cero si los dos bytes de HL lo son
+C 0xf055 no: atras, a 0xF050
+C 0xf057 un bit entero
+C 0xf05a no: atras, a 0xF047: cuenta hasta que cambia la senial
+C 0xf05e un bit entero
+C 0xf061 no: atras, a 0xF047: cuenta hasta que cambia la senial
+C 0xf066 no: espera un cambio en la senial
+C 0xf069 no: atras, a 0xF05C: un bit entero
+C 0xf06d cuenta hasta que cambia la senial
+C 0xf070 no: atras, a 0xF047: cuenta hasta que cambia la senial
+C 0xf075 no: el pulso corto
+C 0xf077 cuenta hasta que cambia la senial
+C 0xf07a sale de espera_la_sincronia si mide_un_cambio vuelve con NC
+C 0xf081 el numero se escribe aqui desde 0xF024: los cuatro de leer la cinta, y un cero
+C 0xf083 adelante, a 0xF09D: un bit entero
+C 0xf085 guarda A en el otro juego
+C 0xf086 no: adelante, a 0xF08D
+C 0xf08b adelante, a 0xF097
+C 0xf090 sale de un_byte_leido si no es cero
+C 0xf094 DE al byte siguiente, para la proxima
+C 0xf095 adelante, a 0xF099: un bit entero
+C 0xf097 IX al byte siguiente
+C 0xf09a recupera el A guardado: un bit entero
+C 0xf09b el numero se escribe aqui desde 0xF02B
+C 0xf09f un bit entero
+C 0xf0a2 sale de un_bit si mide_dos_cambios vuelve con NC
+C 0xf0a3 el numero se escribe aqui desde 0xF032
+C 0xf0a8 si: adelante, a 0xF0AD
+C 0xf0ad lo escribe dentro de la instruccion de 0xF0DC
+C 0xf0b2 el numero se escribe aqui desde 0xF039
+C 0xf0b4 no: largo o corto
+C 0xf0ba DE es cero?
+C 0xf0bb cero si los dos bytes de DE lo son
+C 0xf0bc no: el primero es la marca
+C 0xf0c1 sale con las banderas de esa comparacion de un_bit
+C 0xf0c2 cuenta hasta que cambia la senial
+C 0xf0c5 sale de mide_dos_cambios si mide_un_cambio vuelve con NC
+C 0xf0c9 no: atras, a 0xF0C8
+C 0xf0cb mira si A es cero
+C 0xf0cd sale de mide_un_cambio si es cero
+C 0xf0d6 si: atras, a 0xF0CC
+C 0xf0dc el numero se escribe aqui desde 0xF01B y 0xF0AD: elige el registro del PSG
+C 0xf0de al VDP
+C 0xf0e2 al VDP
+C 0xf0e9 acarreo: mide_un_cambio dice que no
+C 0xf0ea sale con acarreo de mide_un_cambio
+C 0xf102 128 dibujos de ocho lineas
+C 0xf108 8 vueltas
+C 0xf10a guarda BC mientras llama a la BIOS
+C 0xf10e LDIRVM: de la memoria a la VRAM
+C 0xf111 HL pasa a DE: LDIRVM: de la memoria a la VRAM
+C 0xf113 BC otra vez: donde va y cuanto mide
+C 0xf114 repite desde 0xF10A, 8 vueltas: LDIRVM: de la memoria a la VRAM
+C 0xf119 donde va y cuanto mide
+C 0xf11c guarda HL: se saca mas adelante, en otra parte
+C 0xf11d los parametros, detras de la llamada
+C 0xf12a guarda BC: se saca mas adelante, en otra parte
+C 0xf12b guarda DE: se saca mas adelante, en otra parte
+C 0xf12c sale de tras_el_primer_bloque si hay acarreo
+C 0xf132 A a cero, y sin acarreo
+C 0xf134 guarda BC: se saca mas adelante, en otra parte
+C 0xf135 los parametros van detras
+C 0xf13b vuelven las interrupciones, y con ellas la musica
+C 0xf13c sale de motor_fuera si hay acarreo
+C 0xf142 DE al byte siguiente, para la proxima
+C 0xf148 copia BC bytes de HL a DE
+C 0xf15e sale de tras_el_segundo_bloque si hay acarreo
+L 0xf047 lee_un_bloque_1
+L 0xf050 busca_el_tono_1
+L 0xf05c busca_el_tono_2
+L 0xf08d un_byte_leido_1
+L 0xf097 un_byte_leido_2
+L 0xf099 un_byte_leido_3
+L 0xf09d un_byte_leido_4
+L 0xf0ad un_bit_1
+L 0xf0c8 mide_un_cambio_1
+L 0xf0cc mide_un_cambio_2
+L 0xf10a letrero_de_carga_1

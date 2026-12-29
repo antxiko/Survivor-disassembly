@@ -1,0 +1,120 @@
+# Generado por tools/anota.py a partir de src/juego2.mano. No se edita.
+L 0xEED0 prepara_los_sprites Los dibuja en la copia y los manda a la VRAM
+L 0xEF12 un_dibujo_a_sprites De puntos por filas a sprites de 16 por 16
+L 0xEF90 menu Teclado o palanca, y ESPACIO para jugar
+L 0xEFC1 cambia_el_mando De uno a otro
+D 0xEDE2 0xEED0 efectos_2 Los del 13 en adelante, como los de 0x8A1A
+D 0xEF83 0xEF90 resto_EF83 Lo que habia en la memoria al grabar la cinta
+D 0xEFCD 0xEFD0 resto_EFCD Lo mismo
+C 0xeed5 guarda A y banderas mientras llama a un_dibujo_a_sprites
+C 0xeed9 de puntos por filas a sprites de 16 por 16
+C 0xeedc A y banderas otra vez, como en 0xEED5
+C 0xeede 0x0E?
+C 0xeee0 no: atras, a 0xEED5: de puntos por filas a sprites de 16 por 16
+C 0xeee7 guarda A y banderas mientras llama a un_dibujo_a_sprites
+C 0xeeeb de puntos por filas a sprites de 16 por 16
+C 0xeeee A y banderas otra vez, como en 0xEEE7
+C 0xeef0 0x0E?
+C 0xeef2 no: atras, a 0xEEE7: de puntos por filas a sprites de 16 por 16
+C 0xeef9 2 vueltas
+C 0xeefb guarda BC mientras llama a un_dibujo_a_sprites
+C 0xeefe guarda A y banderas mientras llama a un_dibujo_a_sprites
+C 0xef00 de puntos por filas a sprites de 16 por 16
+C 0xef03 A y banderas otra vez, como en 0xEEFE
+C 0xef05 0x11?
+C 0xef07 no: atras, a 0xEEFE: de puntos por filas a sprites de 16 por 16
+C 0xef0c BC otra vez, como en 0xEEFB
+C 0xef0f repite desde 0xEEFB, 2 vueltas: de puntos por filas a sprites de 16
+C 0xef11 fin de prepara_los_sprites
+C 0xef12 guarda BC: el bucle lo gasta
+C 0xef13 guarda HL, que saldra en DE
+C 0xef14 guarda BC: el bucle lo gasta
+C 0xef18 5 vueltas
+C 0xef1a guarda BC: el bucle lo gasta
+C 0xef1b guarda HL: el bucle lo gasta
+C 0xef1e DE al byte siguiente, para la proxima
+C 0xef21 32 bytes
+C 0xef24 copia BC bytes de HL a DE
+C 0xef26 HL otra vez, como en 0xEF1B
+C 0xef28 BC otra vez, como en 0xEF1A
+C 0xef29 repite desde 0xEF1A, 5 vueltas
+C 0xef2b BC otra vez, como en 0xEF14
+C 0xef32 3?
+C 0xef34 no: adelante, a 0xEF37: B, en DE, con el color C
+C 0xef3a B, en DE, con el color C
+C 0xef3d el ancho del dibujo
+C 0xef40 lee el ancho del dibujo
+C 0xef41 x 8: el ancho del dibujo
+C 0xef42 x 8: el ancho del dibujo
+C 0xef43 x 8: el ancho del dibujo
+C 0xef44 el ancho del dibujo + el + el + el ancho del, a C
+C 0xef48 HL al byte siguiente de el ancho del dibujo
+C 0xef49 3?
+C 0xef4b no: adelante, a 0xEF4E
+C 0xef4d el ancho del dibujo - 1
+C 0xef4e 6?
+C 0xef50 no: adelante, a 0xEF59
+C 0xef57 adelante, a 0xEF70: BC bytes de HL a DE
+C 0xef59 0x0A?
+C 0xef5b si: adelante, a 0xEF65
+C 0xef5d 0x0E?
+C 0xef5f no: adelante, a 0xEF65
+C 0xef63 adelante, a 0xEF6D
+C 0xef65 lee el byte que toca
+C 0xef66 el ancho del dibujo - 1
+C 0xef67 el ancho del dibujo: solo los bits de 0xF8
+C 0xef69 el ancho del dibujo: gira a la derecha
+C 0xef6a el ancho del dibujo: gira a la derecha
+C 0xef6b el ancho del dibujo: gira a la derecha
+C 0xef6c el ancho del dibujo + 1
+C 0xef70 DE, con lo que habia en HL
+C 0xef71 guarda A y banderas: hace falta para otra cosa (BC bytes de HL a DE)
+C 0xef72 guarda HL: hace falta para otra cosa (BC bytes de HL a DE)
+C 0xef73 guarda BC: hace falta para otra cosa (BC bytes de HL a DE)
+C 0xef74 BC bytes de HL a DE
+C 0xef77 BC otra vez, como en 0xEF73
+C 0xef78 HL + BC
+C 0xef79 HL pasa a DE, y al reves
+C 0xef7a HL otra vez, como en 0xEF72
+C 0xef7c A y banderas otra vez, como en 0xEF71
+C 0xef7e no: atras, a 0xEF71: BC bytes de HL a DE
+C 0xef80 BC otra vez, como en 0xEF12
+C 0xef81 HL pasa a DE, y al reves
+C 0xef82 fin de un_dibujo_a_sprites
+C 0xef90 vuelven las interrupciones, y con ellas la musica
+C 0xef91 2, para que clase de sala es
+C 0xef93 guarda que clase de sala es
+C 0xef96 A a cero, para si hay sombra en el suelo
+C 0xef97 guarda si hay sombra en el suelo
+C 0xef9a borra y escribe los cinco letreros
+C 0xefa0 si se juega con palanca
+C 0xefa5 Z si esta pulsada
+C 0xefa8 sale de menu si la llamada vuelve con Z
+C 0xefab Z si esta pulsada
+C 0xefae si: de uno a otro
+C 0xefb0 vuelven las interrupciones, y con ellas la musica
+C 0xefb2 BC, una vuelta menos
+C 0xefb3 queda algo en BC?
+C 0xefb4 cero si los dos bytes de BC lo son
+C 0xefb5 no: atras, a 0xEFA3: Z si esta pulsada
+C 0xefb7 sin interrupciones: va a usar la pila o el VDP
+C 0xefbb vuelven las interrupciones, y con ellas la musica
+C 0xefbf teclado o palanca, y ESPACIO para jugar
+C 0xefc1 lee el byte que toca
+C 0xefc3 A: solo los bits de 1
+C 0xefc5 lo guarda donde apunta HL
+C 0xefc8 efecto A
+C 0xefcb teclado o palanca, y ESPACIO para jugar
+L 0xeed5 prepara_los_sprites_1
+L 0xeee7 prepara_los_sprites_2
+L 0xeefb prepara_los_sprites_3
+L 0xeefe prepara_los_sprites_4
+L 0xef1a un_dibujo_a_sprites_1
+L 0xef37 un_dibujo_a_sprites_2
+L 0xef4e un_dibujo_a_sprites_3
+L 0xef59 un_dibujo_a_sprites_4
+L 0xef65 un_dibujo_a_sprites_5
+L 0xef6d un_dibujo_a_sprites_6
+L 0xef70 un_dibujo_a_sprites_7
+L 0xef71 un_dibujo_a_sprites_8
+L 0xefa3 menu_1

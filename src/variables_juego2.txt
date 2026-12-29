@@ -1,0 +1,113 @@
+f30f las ranuras que habia
+f310 las ranuras del juego
+88d3 si los objetos llevan color, dos instrucciones que se cambian aqui
+89ba por donde va la animacion del nido
+8b77 los colores del letrero, que se cambian aqui
+8c88 el color de arriba del letrero
+8c89 el color de en medio del letrero
+8c8a el color de abajo del letrero
+9249 un color suelto
+9596 cuanto corre la estrella cercana
+961a cuanto corre la estrella media
+9695 cuanto corre la estrella lejana
+9708 por donde va la lista de alturas
+99c6 una fila de la rejilla
+c4ef si hay cuerpo en sprites
+c4f3 si hay otro cuerpo en sprites
+d642 donde va el dibujo
+d643 la linea del dibujo
+d644 el ancho del dibujo
+d645 el alto del dibujo
+d646 donde esta el dibujo
+d648 que clase de dibujo es
+d649 el color del dibujo
+d64a si se juega con palanca
+d64d la columna del dibujo
+d64e un numero que cambia en cada interrupcion
+d650 que hay que ensenar en la pantalla
+d653 por donde va el que persigue
+d655 por donde va el que patrulla
+d657 la curva del disparo
+d659 por donde va el reventon
+d65b si se ha soltado el boton
+d65c la fuerza del disparo
+d65d si return seguia pulsado
+d65e lo que avanza al saltar
+d65f que clase de comienzo toca
+d676 si el juego lleva el mando
+d677 el mando
+d678 hacia donde mira y si esta en el aire
+d679 la X del monstruo
+d67a la Y del monstruo
+d67b en que pantalla de la sala esta
+d67c el paso de andar
+d67d la curva del salto
+d67f la postura
+d680 la cabeza
+d681 lo que le pasa al monstruo
+d682 si va en el ascensor
+d683 la X de la cabeza suelta
+d685 la curva de la cabeza suelta
+d686 si la cabeza esta suelta
+d687 la pantalla de la cabeza suelta
+d688 si la cabeza sube o baja
+d689 la X del disparo
+d68a la Y del disparo
+d68b la pantalla del disparo
+d68c el dibujo del disparo
+d68d los botes de la cabeza
+d68e lo que salta la cabeza
+d690 el nivel vital
+d691 el nivel vital, byte alto
+d692 en que sala del mapa esta
+d694 la espera tras un suceso
+d695 si ha chocado en el aire
+d696 las vainas puestas
+d697 el nivel de ataque
+d699 si hay que abrir el panel
+d69a si hay disparo
+d69b donde estaba la sombra del disparo
+d69c si habia sombra
+d69e hacia donde iba el disparo
+d69f que sonidos de fondo hay
+d6ac el nido de esta zona
+d6ae la nave de carga
+d6b0 la pantalla de la nave de carga
+d6b2 el dibujo de la nave de carga
+d6b3 donde empieza esta fila del mapa
+d6b4 el que patrulla
+d6b6 el que persigue
+d6b8 lo que cae
+d6b9 si cae algo
+d6ba la pantalla de lo que cae
+d6be por donde va el reventon de lo que cae
+d6c0 si se ve al que persigue
+d6c1 que nidos tienen vaina
+d6d0 un contador que nadie lee
+d70a donde esta el nido
+d70b donde esta el nido, byte alto
+d70c si aqui hay ascensor
+d70d si las trampillas van a la derecha
+d70e que trampilla ha cogido
+d70f si no se ven las estrellas
+d719 si los objetos estan pintados
+d71a si acaba de dejar una vaina
+d71b el color de las piezas repetidas
+d73c que clase de sala es
+d73d que trampillas hay
+d73e a que sala va la de arriba
+d73f a que sala va la de abajo
+d742 cuantos objetos hay
+d743 los objetos de la sala
+d766 cuantos personajes hay
+d7a8 a donde va el ascensor
+d7a9 los colores de la pared
+d7aa la cuenta del aplastado
+d7ab la espera para levantarse
+d7ac si hay sombra en el suelo
+d7ad donde esta la sombra
+d7af la cuenta del ascensor
+d7b2 las imagenes que han pasado
+d7b3 si el panel esta abierto
+f3ea el color del fondo de la BIOS
+f3eb el color del borde de la BIOS
